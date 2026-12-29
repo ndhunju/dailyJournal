@@ -17,7 +17,7 @@ import com.ndhunju.dailyjournal.util.UtilsDb;
 public class DbHelper extends SQLiteOpenHelper {
 
 	// If you change the database schema, you must increment the database version.
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 3;
     public static final String DATABASE_NAME = "DailyJournal.db";
 
     //Constructor
@@ -38,7 +38,11 @@ public class DbHelper extends SQLiteOpenHelper {
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         Log.i(DATABASE_NAME, "Upgrading database from " + oldVersion + " to " + newVersion);
-        if(oldVersion == 1 && newVersion == DATABASE_VERSION){
+        // Version 1 rebuilds the tables below using the current schema.
+        if (oldVersion == 2 && newVersion >= 3) {
+            db.execSQL("ALTER TABLE " + PartyColumns.TABLE_PARTY + " ADD COLUMN "
+                    + PartyColumns.COL_PARTY_ADDRESS + " TEXT DEFAULT ''");
+        } else if(oldVersion == 1 && newVersion == DATABASE_VERSION){
             try {
                 db.beginTransaction();
 

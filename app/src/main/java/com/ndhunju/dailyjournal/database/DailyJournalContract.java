@@ -27,6 +27,7 @@ public abstract class DailyJournalContract {
         String PARTY_ID = "id";
         String COL_PARTY_NAME = "name";
         String COL_PARTY_PHONE = "phone";
+        String COL_PARTY_ADDRESS = "address";
         String COL_PARTY_TYPE = "type";
         String COL_PARTY_DR_AMT= "drAmt";
         String COL_PARTY_CR_AMT= "crAmt";
@@ -45,7 +46,8 @@ public abstract class DailyJournalContract {
                         COL_PARTY_DR_AMT + DOUBLE + COMMA_SEP +
                         COL_PARTY_CR_AMT +  DOUBLE + COMMA_SEP +
                         COL_PARTY_EXTRA +  TEXT_TYPE + COMMA_SEP +
-                        COL_PARTY_PICTURE + TEXT_TYPE +
+                        COL_PARTY_PICTURE + TEXT_TYPE + COMMA_SEP +
+                        COL_PARTY_ADDRESS + TEXT_TYPE + "DEFAULT ''" +
                         " )";
 
         String SQL_DROP_ENTRIES_PARTY =

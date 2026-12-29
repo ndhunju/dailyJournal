@@ -49,6 +49,7 @@ public class PartyActivity extends BaseActivity {
     private Spinner typeSpinner;
 	private Services mServices;
 	private EditText phoneET;
+	private EditText addressET;
     private EditText nameET;
     private EditText noteET;
 	private Party mParty;
@@ -101,6 +102,9 @@ public class PartyActivity extends BaseActivity {
 		
 		phoneET = (EditText)findViewById(R.id.activity_party_phone_et);
 		phoneET.setText(mParty.getPhone());
+
+		addressET = (EditText) findViewById(R.id.activity_party_address_et);
+		addressET.setText(mParty.getAddress());
 		
 		typeSpinner = (Spinner)findViewById(R.id.activity_party_type_spinner);
 
@@ -123,6 +127,7 @@ public class PartyActivity extends BaseActivity {
 				mParty.setName(nameET.getText().toString());
                 mParty.setNote(noteET.getText().toString());
 				mParty.setPhone(phoneET.getText().toString());
+				mParty.setAddress(addressET.getText().toString());
 				mParty.setType(Party.Type.valueOf(typeSpinner.getSelectedItem().toString()));
 
 				if(mParty.getId() == Constants.ID_NEW_PARTY)

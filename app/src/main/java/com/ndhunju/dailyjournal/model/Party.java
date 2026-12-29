@@ -13,6 +13,7 @@ public class Party implements Serializable{
 	private String mName;
 	private String mNote;
 	private String mPhone;
+	private String mAddress;
 	private double mDebitTotal;
 	private String mPicturePath;
 	private double mCreditTotal;
@@ -26,6 +27,7 @@ public class Party implements Serializable{
 	//Constructor
 	public Party(String name){
 		mPhone = "";
+		mAddress = "";
 		mName = name;
 		mDebitTotal = 0;
 		mCreditTotal = 0;
@@ -60,6 +62,14 @@ public class Party implements Serializable{
 
 	public String getNote() {
 		return this.mNote;
+	}
+
+	public String getAddress() {
+		return mAddress;
+	}
+
+	public void setAddress(String address) {
+		this.mAddress = address;
 	}
 
 	public String getPhone() {

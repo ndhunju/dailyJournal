@@ -105,6 +105,7 @@ public class JsonConverterStream extends JsonConverter {
         writer.name(KEY_ID).value(party.getId());
         writer.name(KEY_NAME).value(party.getName());
         writer.name(KEY_PHONE).value(party.getPhone());
+        writer.name(KEY_ADDRESS).value(party.getAddress());
         writer.name(KEY_DEBIT).value(party.getDebitTotal());
         writer.name(KEY_CREDIT).value(party.getCreditTotal());
         writer.name(KEY_TYPE).value(party.getType().toString());
@@ -182,13 +183,14 @@ public class JsonConverterStream extends JsonConverter {
      */
     private void insertPartiesIntoDb(JsonReader jsonReader) throws IOException {
 
-        Party newParty = new Party("");
         //Consume the open square bracket [
         jsonReader.beginArray();
 
         //loop through Parties list
-        while (jsonReader.hasNext())
-        {insertParty(jsonReader, newParty);}
+        while (jsonReader.hasNext()) {
+            // Older backups may omit the address on an individual party.
+            insertParty(jsonReader, new Party(""));
+        }
 
         //consume close square bracket ]
         jsonReader.endArray();
@@ -208,12 +210,16 @@ public class JsonConverterStream extends JsonConverter {
         while (jsonReader.hasNext()) {
             String key = jsonReader.nextName();
             //if the value is null, continue to next key
-            if (jsonReader.peek() == JsonToken.NULL) continue;
+            if (jsonReader.peek() == JsonToken.NULL) {
+                jsonReader.nextNull();
+                continue;
+            }
 
             if (key.equals(KEY_ID)) newParty.setId(jsonReader.nextLong());
             else if (key.equals(KEY_TYPE)) newParty.setType(Party.Type.valueOf(jsonReader.nextString()));
             else if (key.equals(KEY_NAME)) newParty.setName(jsonReader.nextString());
             else if (key.equals(KEY_PHONE)) newParty.setPhone(jsonReader.nextString());
+            else if (key.equals(KEY_ADDRESS)) newParty.setAddress(jsonReader.nextString());
             //Debit and Credit balance will be calculated as Journals are added
             //else if (key.equals(KEY_DEBIT)) newParty.setDebitTotal(jsonReader.nextDouble());
             //else if (key.equals(KEY_CREDIT)) newParty.setCreditTotal(jsonReader.nextDouble());
