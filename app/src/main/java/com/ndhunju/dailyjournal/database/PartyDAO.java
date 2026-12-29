@@ -326,6 +326,7 @@ public class PartyDAO implements IPartyDAO {
         values.put(PartyColumns.COL_PARTY_NAME, party.getName());
         values.put(PartyColumns.COL_PARTY_NOTE, party.getNote());
         values.put(PartyColumns.COL_PARTY_PHONE, party.getPhone());
+        values.put(PartyColumns.COL_PARTY_ADDRESS, party.getAddress());
         values.put(PartyColumns.COL_PARTY_TYPE, party.getType().toString());
         values.put(PartyColumns.COL_PARTY_DR_AMT, party.getDebitTotal());
         values.put(PartyColumns.COL_PARTY_CR_AMT, party.getCreditTotal());
@@ -348,6 +349,7 @@ public class PartyDAO implements IPartyDAO {
         Party party = new Party(name, id);
         party.setNote(note);
         party.setPhone(phone);
+        party.setAddress(c.getString(c.getColumnIndexOrThrow(PartyColumns.COL_PARTY_ADDRESS)));
         party.setType(type);
         party.setDebitTotal(drAmt);
         party.setCreditTotal(crAmt);

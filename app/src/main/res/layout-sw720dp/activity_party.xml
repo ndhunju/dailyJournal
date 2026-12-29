@@ -94,6 +94,14 @@
                         android:inputType="phone"
                         android:textSize="@dimen/text_size_large" />
 
+                    <EditText
+                        android:id="@+id/activity_party_address_et"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/str_address"
+                        android:inputType="textPostalAddress|textMultiLine"
+                        android:textSize="@dimen/text_size_large" />
+
                     <Spinner
                         android:id="@+id/activity_party_type_spinner"
                         android:layout_width="match_parent"

@@ -12,6 +12,7 @@ public interface JsonKeys {
     String KEY_TYPE="type";
     String KEY_NAME = "name";
     String KEY_PHONE = "phone";
+    String KEY_ADDRESS = "address";
     String KEY_DEBIT = "debit";
     String KEY_CREDIT = "credit";
     String KEY_PICTURE = "picPath";

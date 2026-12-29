@@ -91,6 +91,7 @@ public final class JsonConverterString extends JsonConverter{
             json.put(KEY_NAME, party.getName());
             json.put(KEY_NOTE, party.getNote());
             json.put(KEY_PHONE, party.getPhone());
+            json.put(KEY_ADDRESS, party.getAddress());
             json.put(KEY_DEBIT, party.getDebitTotal());
             json.put(KEY_CREDIT, party.getCreditTotal());
             json.put(KEY_TYPE, party.getType().toString());
@@ -171,6 +172,7 @@ public final class JsonConverterString extends JsonConverter{
             newParty.setId(id);
             newParty.setNote(note);
             newParty.setPhone(phone);
+            newParty.setAddress(json.optString(KEY_ADDRESS, ""));
             newParty.setDebitTotal(debit);
             newParty.setCreditTotal(credit);
             newParty.setPicturePath(picPath);
